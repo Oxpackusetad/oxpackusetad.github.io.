@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxpackusetad | Digital Architect</title>
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oxpackusetad.github.io/">
+    <meta property="og:title" content="Oxpackusetad | Digital Architect">
+    <meta property="og:description" content="Web Developer & Web3 Strategist. Membangun infrastruktur digital masa depan.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Oxpackusetad">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #030303;
+            --bg-pattern: radial-gradient(#1a1a1a 1px, transparent 1px);
+            --bg-pattern-size: 25px 25px;
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent: #ffffff;
+            --neon-glow: 0 0 15px rgba(255, 255, 255, 0.6);
+            --text-p: #777777;
+            --text-h: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-p);
+            line-height: 1.5;
+            background-image: var(--bg-pattern);
+            background-size: var(--bg-pattern-size);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Interactive Glow Background */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #121212 0%, #030303 55%);
+            z-index: -1;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 12px; height: 12px;
+            border: 1px solid var(--accent);
+            box-shadow: var(--neon-glow);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 0;
+            background: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            align-items: center;
+        }
+        .logo { color: var(--text-h); text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
+
+        .nav-socials { display: flex; gap: 12px; }
+        .nav-socials a { 
+            text-decoration: none; 
+            color: var(--text-h); 
+            font-size: 0.65rem; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            border: 1px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .nav-socials a:hover { background: var(--accent); color: var(--bg); box-shadow: var(--neon-glow); }
+
+        /* Hero Section */
+        header { 
+            height: 75vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero-tag { font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 15px; color: #555; }
+        
+        h1 { 
+            font-size: clamp(3rem, 10vw, 5.5rem); 
+            color: var(--text-h); 
+            font-weight: 800; 
+            letter-spacing: -3px; 
+            line-height: 1;
+            text-shadow: var(--neon-glow);
+            margin-bottom: 20px;
+        }
+
+        .hero-bio { 
+            max-width: 450px; 
+            font-size: 0.9rem; 
+            color: #777; 
+            line-height: 1.6;
+            border-left: 1px solid var(--glass-border);
+            padding-left: 20px;
+        }
+
+        /* Section Layout */
+        section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 30px; }
+        .section-title { color: var(--text-h); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .tap-hint { font-size: 0.6rem; letter-spacing: 1px; color: #444; text-transform: uppercase; font-weight: 600; }
+
+        /* Tech Item Interactive */
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 40px; }
+        .tech-item {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: 0.4s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .tech-item:hover { border-color: var(--accent); }
+        .tech-header { font-size: 0.75rem; color: var(--text-h); text-align: center; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+        .tech-content {
+            max-height: 0; opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.8rem; color: #888; text-align: center; padding-top: 0;
+        }
+        .tech-item.active .tech-content { max-height: 100px; opacity: 1; padding-top: 15px; }
+        .tech-item.active { background: rgba(255,255,255,0.05); border-color: var(--accent); }
+
+        /* Vision Mission */
+        .vm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 40px;
+        }
+        .vm-title { color: var(--text-h); font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 12px; text-transform: uppercase; opacity: 0.8; }
+        .vm-p { font-size: 0.85rem; color: #888; font-style: italic; line-height: 1.6; }
+        .vm-list { font-size: 0.85rem; color: #666; list-style: none; padding: 0; }
+        .vm-list li { margin-bottom: 8px; position: relative; padding-left: 15px; }
+        .vm-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+
+        /* Project Grid */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .project-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 4px;
+            transition: 0.4s ease;
+        }
+        .project-card:hover { border-color: var(--accent); transform: translateY(-5px); background: rgba(255,255,255,0.03); }
+
+        .status-badge { font-size: 9px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: block; letter-spacing: 2px; }
+        .project-title { font-size: 1.5rem; color: var(--text-h); margin-bottom: 8px; font-weight: 700; }
+        .project-desc { font-size: 0.9rem; margin-bottom: 25px; color: #666; }
+
+        .tag-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { font-size: 8px; padding: 5px 10px; border: 1px solid var(--glass-border); border-radius: 100px; text-transform: uppercase; }
+
+        /* Footer */
+        footer { padding: 40px 20px; text-align: center; border-top: 1px solid var(--glass-border); }
+        .footer-logo { font-size: 1.5rem; font-weight: 900; color: var(--text-h); margin-bottom: 5px; }
+        .footer-tag { font-size: 0.65rem; letter-spacing: 3px; color: #444; text-transform: uppercase; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.2rem; }
+            section { padding: 40px 20px; }
+            * { cursor: auto; }
+            .cursor { display: none; }
+            header { height: 70vh; }
+            .hero-bio { border-left: none; border-top: 1px solid var(--glass-border); padding-left: 0; padding-top: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow" id="glow"></div>
+    <div class="cursor" id="cursor"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">PACKUSETAD</a>
+            <div class="nav-socials">
+                <a href="https://x.com/Oxpackusetad" target="_blank">X</a>
+                <a href="https://discord.com/users/eevnxx25" target="_blank">Discord</a>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <span class="hero-tag" data-aos="fade-down">Web3 Architecture</span>
+        <h1 data-aos="zoom-in">Oxpackusetad</h1>
+        <div class="hero-bio" data-aos="fade-up" data-aos-delay="200">
+            Web Developer & Web3 Strategist. Membangun infrastruktur digital melalui kode dan strategi ekosistem masa depan. Berfokus pada skalabilitas dan ekonomi terdesentralisasi.
+        </div>
+    </header>
+
+    <section id="expertise">
+        <div class="section-header" data-aos="fade-right">
+            <h2 class="section-title">Expertise</h2>
+            <span class="tap-hint">// tap to expand</span>
+        </div>
+        
+        <div class="tech-grid">
+            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up">
+                <div class="tech-header">Frontend Dev</div>
+                <div class="tech-content">Membangun antarmuka modern yang responsif dan cepat, mengutamakan pengalaman pengguna yang mulus pada aplikasi Web3.</div>
+            </div>
+            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up" data-aos-delay="100">
+                <div class="tech-header">On-Chain Data</div>
+                <div class="tech-content">Menganalisis pergerakan aset, protokol DeFi, dan data on-chain untuk pengambilan keputusan strategis yang berbasis bukti.</div>
+            </div>
+            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up" data-aos-delay="200">
+                <div class="tech-header">Social-Fi</div>
+                <div class="tech-content">Mengoptimalkan interaksi komunitas melalui tokenisasi dan manajemen ekonomi kreator di platform terdesentralisasi.</div>
+            </div>
+            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up" data-aos-delay="300">
+                <div class="tech-header">Strategy</div>
+                <div class="tech-content">Menyusun peta jalan partisipasi testnet, manajemen node, serta strategi airdrop pada ekosistem blockchain Tier-1.</div>
+            </div>
+        </div>
+
+        <div class="vm-grid" data-aos="fade-up">
+            <div>
+                <h3 class="vm-title">// Vision</h3>
+                <p class="vm-p">"Menjadi katalisator dalam transisi menuju internet masa depan yang terdesentralisasi, memberikan kedaulatan digital bagi setiap individu."</p>
+            </div>
+            <div>
+                <h3 class="vm-title">// Mission</h3>
+                <ul class="vm-list">
+                    <li>Membangun antarmuka modern Web3.</li>
+                    <li>Kontribusi pada infrastruktur blockchain global.</li>
+                    <li>Inovasi ekonomi Social-Fi yang inklusif.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header" data-aos="fade-right">
+            <h2 class="section-title">Work</h2>
+        </div>
+        <div class="project-grid">
+            <div class="project-card" data-aos="fade-up">
+                <span class="status-badge">// HELM</span>
+                <div class="project-title">Helm</div>
+                <p class="project-desc">AI-powered Elite trading terminal. Analisis prediksi dan partisipasi awal ekosistem.</p>
+                <div class="tag-group">
+                    <span class="tag">AI Trading</span>
+                    <span class="tag">Early Ecosystem</span>
+                </div>
+            </div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="status-badge">// PERLE LABS</span>
+                <div class="project-title">Perle Labs</div>
+                <p class="project-desc">Infrastruktur dan riset untuk protokol Web3 generasi berikutnya.</p>
+                <div class="tag-group">
+                    <span class="tag">Research</span>
+                    <span class="tag">Infra</span>
+                </div>
+            </div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <span class="status-badge">// PREDIT MARKET</span>
+                <div class="project-title">Predit Market</div>
+                <p class="project-desc">Platform pasar prediksi terdesentralisasi untuk spekulasi aset dan event on-chain.</p>
+                <div class="tag-group">
+                    <span class="tag">Prediction</span>
+                    <span class="tag">DeFi</span>
+                </div>
+            </div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                <span class="status-badge">// RALLY</span>
+                <div class="project-title">Rally</div>
+                <p class="project-desc">Manajemen ekonomi kreator berbasis token di platform terdesentralisasi.</p>
+                <div class="tag-group"><span class="tag">Social-Fi</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">OXPACKUSETAD</div>
+        <div class="footer-tag">KARAWANG, ID</div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        function toggleExpertise(element) {
+            element.classList.toggle('active');
+        }
+
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('glow');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            glow.style.setProperty('--x', x + '%');
+            glow.style.setProperty('--y', y + '%');
+        });
+    </script>
+</body>
+</html>
