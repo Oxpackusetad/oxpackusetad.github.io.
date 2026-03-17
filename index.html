@@ -290,6 +290,44 @@
                     <span class="tag">Infra</span>
                 </div>
             </div>
+            <div class="project-card" data-aos="fade-up">
+    <span class="status-badge">// SHYLIT TOKEN</span>
+    <div class="project-title">Shylit (SHL)</div>
+    <p class="project-desc">Standard ERC-20 Token deployed on Sepolia Testnet for DApp ecosystem experimentation.</p>
+    <div class="tag-group">
+        <span class="tag">Smart Contract</span>
+        <span class="tag">Solidity</span>
+        <span class="tag">Web3</span>
+    </div>
+    <div style="margin-top: 15px;">
+        <button onclick="addShylit()" style="background: transparent; color: #00ffcc; border: 1px solid #00ffcc; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">
+            + Add to MetaMask
+        </button>
+    </div>
+</div>
+
+<script>
+    async function addShylit() {
+        if (window.ethereum) {
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_watchAsset',
+                    params: {
+                        type: 'ERC20',
+                        options: {
+                            address: '0x71f6b0f218059FdaFFFaF646Bc582EC5Dd423BB4',
+                            symbol: 'SHL',
+                            decimals: 18,
+                        },
+                    },
+                });
+            } catch (error) { console.error(error); }
+        } else {
+            alert("Gunakan Browser Web3 untuk menambahkan token!");
+        }
+    }
+                            </script>
+            
             <div class="project-card" data-aos="fade-up" data-aos-delay="200">
                 <span class="status-badge">// PREDIT MARKET</span>
                 <div class="project-title">Predit Market</div>
