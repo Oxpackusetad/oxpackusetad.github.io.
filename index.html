@@ -1,375 +1,614 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oxpackusetad | Digital Architect</title>
-    
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://oxpackusetad.github.io/">
-    <meta property="og:title" content="Oxpackusetad | Digital Architect">
-    <meta property="og:description" content="Web Developer & Web3 Strategist. Membangun infrastruktur digital masa depan.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@Oxpackusetad">
-
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg: #030303;
-            --bg-pattern: radial-gradient(#1a1a1a 1px, transparent 1px);
-            --bg-pattern-size: 25px 25px;
-            --glass: rgba(255, 255, 255, 0.02);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --accent: #ffffff;
-            --neon-glow: 0 0 15px rgba(255, 255, 255, 0.6);
-            --text-p: #777777;
-            --text-h: #ffffff;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-p);
-            line-height: 1.5;
-            background-image: var(--bg-pattern);
-            background-size: var(--bg-pattern-size);
-            background-attachment: fixed;
-            overflow-x: hidden;
-        }
-
-        /* Interactive Glow Background */
-        .bg-glow {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #121212 0%, #030303 55%);
-            z-index: -1;
-        }
-
-        /* Custom Cursor */
-        .cursor {
-            width: 12px; height: 12px;
-            border: 1px solid var(--accent);
-            box-shadow: var(--neon-glow);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: transform 0.1s ease-out;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 15px 0;
-            background: rgba(3, 3, 3, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--glass-border);
-        }
-        .nav-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 20px;
-            align-items: center;
-        }
-        .logo { color: var(--text-h); text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
-
-        .nav-socials { display: flex; gap: 12px; }
-        .nav-socials a { 
-            text-decoration: none; 
-            color: var(--text-h); 
-            font-size: 0.65rem; 
-            font-weight: 700; 
-            text-transform: uppercase;
-            border: 1px solid var(--glass-border);
-            padding: 6px 14px;
-            border-radius: 2px;
-            transition: 0.3s;
-        }
-        .nav-socials a:hover { background: var(--accent); color: var(--bg); box-shadow: var(--neon-glow); }
-
-        /* Hero Section */
-        header { 
-            height: 75vh; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center; 
-            text-align: center;
-            padding: 0 20px;
-        }
-        .hero-tag { font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 15px; color: #555; }
-        
-        h1 { 
-            font-size: clamp(3rem, 10vw, 5.5rem); 
-            color: var(--text-h); 
-            font-weight: 800; 
-            letter-spacing: -3px; 
-            line-height: 1;
-            text-shadow: var(--neon-glow);
-            margin-bottom: 20px;
-        }
-
-        .hero-bio { 
-            max-width: 450px; 
-            font-size: 0.9rem; 
-            color: #777; 
-            line-height: 1.6;
-            border-left: 1px solid var(--glass-border);
-            padding-left: 20px;
-        }
-
-        /* Section Layout */
-        section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
-        .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 30px; }
-        .section-title { color: var(--text-h); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; }
-        .tap-hint { font-size: 0.6rem; letter-spacing: 1px; color: #444; text-transform: uppercase; font-weight: 600; }
-
-        /* Tech Item Interactive */
-        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 40px; }
-        .tech-item {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            padding: 20px;
-            border-radius: 2px;
-            cursor: pointer;
-            transition: 0.4s ease;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .tech-item:hover { border-color: var(--accent); }
-        .tech-header { font-size: 0.75rem; color: var(--text-h); text-align: center; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
-        .tech-content {
-            max-height: 0; opacity: 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            font-size: 0.8rem; color: #888; text-align: center; padding-top: 0;
-        }
-        .tech-item.active .tech-content { max-height: 100px; opacity: 1; padding-top: 15px; }
-        .tech-item.active { background: rgba(255,255,255,0.05); border-color: var(--accent); }
-
-        /* Vision Mission */
-        .vm-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            border-top: 1px solid var(--glass-border);
-            padding-top: 40px;
-        }
-        .vm-title { color: var(--text-h); font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 12px; text-transform: uppercase; opacity: 0.8; }
-        .vm-p { font-size: 0.85rem; color: #888; font-style: italic; line-height: 1.6; }
-        .vm-list { font-size: 0.85rem; color: #666; list-style: none; padding: 0; }
-        .vm-list li { margin-bottom: 8px; position: relative; padding-left: 15px; }
-        .vm-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
-
-        /* Project Grid */
-        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
-        .project-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            padding: 30px;
-            border-radius: 4px;
-            transition: 0.4s ease;
-        }
-        .project-card:hover { border-color: var(--accent); transform: translateY(-5px); background: rgba(255,255,255,0.03); }
-
-        .status-badge { font-size: 9px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: block; letter-spacing: 2px; }
-        .project-title { font-size: 1.5rem; color: var(--text-h); margin-bottom: 8px; font-weight: 700; }
-        .project-desc { font-size: 0.9rem; margin-bottom: 25px; color: #666; }
-
-        .tag-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .tag { font-size: 8px; padding: 5px 10px; border: 1px solid var(--glass-border); border-radius: 100px; text-transform: uppercase; }
-
-        /* Footer */
-        footer { padding: 40px 20px; text-align: center; border-top: 1px solid var(--glass-border); }
-        .footer-logo { font-size: 1.5rem; font-weight: 900; color: var(--text-h); margin-bottom: 5px; }
-        .footer-tag { font-size: 0.65rem; letter-spacing: 3px; color: #444; text-transform: uppercase; }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 3.2rem; }
-            section { padding: 40px 20px; }
-            * { cursor: auto; }
-            .cursor { display: none; }
-            header { height: 70vh; }
-            .hero-bio { border-left: none; border-top: 1px solid var(--glass-border); padding-left: 0; padding-top: 15px; text-align: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxpackusetad | Futures Trader</title>
+<meta name="description" content="Futures Trader dengan 3 tahun pengalaman. Disiplin, manajemen risiko, dan konsistensi.">
+<meta property="og:title" content="Oxpackusetad | Futures Trader">
+<meta property="og:description" content="Futures Trader dengan 3 tahun pengalaman. Disiplin, manajemen risiko, dan konsistensi.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://oxpackusetad.github.io/oxpackusetad.github.io./og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://oxpackusetad.github.io/oxpackusetad.github.io./">
+<meta name="twitter:image" content="https://oxpackusetad.github.io/oxpackusetad.github.io./og-image.png">
+<meta name="twitter:site" content="@Oxpackusetad">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22black%22/><text x=%2250%22 y=%2272%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%2300ff66%22 font-family=%22monospace%22>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--surface:#070b08;--line:#12301d;--g:#00ff66;--g2:#7dffb0;--text:#e9fff1;--muted:#7fa38c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;cursor:default}
+::selection{background:var(--g);color:#000}
+.mono{font-family:'JetBrains Mono',monospace}
+#rain{position:fixed;inset:0;z-index:-2;opacity:.28;pointer-events:none}
+.scan{position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,255,102,.035) 0 1px,transparent 1px 3px)}
+.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,#000 95%)}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--g);box-shadow:0 0 12px var(--g);z-index:60}
+#aura{position:fixed;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,102,.13),transparent 65%);transform:translate(-50%,-50%);pointer-events:none;z-index:-1;left:50%;top:40%}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.2em;font-size:.92rem;color:var(--text);text-decoration:none}
+.logo span{color:var(--g);text-shadow:0 0 12px var(--g)}
+.links{display:flex;gap:22px}
+.links a{position:relative;color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .25s}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover{color:var(--g)}.links a:hover::after{transform:scaleX(1)}
+section{padding:96px 6vw;max-width:1100px;margin:0 auto}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:6px 14px;border:1px solid var(--line);border-radius:4px;font-size:.78rem;color:var(--g);background:rgba(0,255,102,.05)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{position:relative;font-size:clamp(2.6rem,10vw,6.4rem);line-height:1;margin:24px 0 18px;letter-spacing:-.03em;font-weight:700;color:var(--text);text-shadow:0 0 30px rgba(0,255,102,.35)}
+h1::before,h1::after{content:attr(data-t);position:absolute;inset:0;opacity:0}
+h1::before{color:var(--g);clip-path:inset(0 0 55% 0)}
+h1::after{color:#fff;clip-path:inset(55% 0 0 0)}
+h1.glitch::before{opacity:.9;animation:gl1 .35s steps(2) 1}
+h1.glitch::after{opacity:.7;animation:gl2 .35s steps(2) 1}
+@keyframes gl1{0%{transform:translate(-4px,0)}50%{transform:translate(4px,-2px)}100%{transform:translate(0,0)}}
+@keyframes gl2{0%{transform:translate(4px,0)}50%{transform:translate(-4px,2px)}100%{transform:translate(0,0)}}
+.role{font-size:clamp(1rem,2.6vw,1.35rem);color:var(--muted);min-height:2em}
+.role b{color:var(--g);font-weight:500}
+.cursor{display:inline-block;width:10px;height:1.1em;background:var(--g);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(2) infinite}
+.lead{max-width:600px;color:var(--muted);margin-top:18px}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;padding:12px 26px;border-radius:4px;font-weight:500;font-size:.92rem;text-decoration:none;border:1px solid var(--g);color:var(--g);background:transparent;cursor:pointer;font-family:inherit;transition:color .3s,box-shadow .3s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--g);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.btn:hover{color:#000;box-shadow:0 0 28px rgba(0,255,102,.45);transform:translateY(-2px)}
+.btn:hover::before{transform:none}
+.btn.p{background:var(--g);color:#000}
+.btn.p::before{background:#000}.btn.p:hover{color:var(--g)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;background:rgba(0,255,102,.03)}
+.ticker div{display:flex;gap:48px;width:max-content;animation:mq 28s linear infinite;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.ticker span::before{content:"▸ ";color:var(--g)}
+@keyframes mq{to{transform:translateX(-50%)}}
+h2{font-size:clamp(1.8rem,4.4vw,2.6rem);letter-spacing:-.02em}
+h2::before{content:"> ";color:var(--g)}
+.sub{color:var(--muted);font-size:.8rem;margin:6px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px;transition:border-color .3s,box-shadow .3s,transform .15s ease-out;transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x,50%) var(--y,0%),rgba(0,255,102,.14),transparent 50%);opacity:0;transition:opacity .3s}
+.card::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--g),transparent);transform:translateX(-100%)}
+.card:hover{border-color:var(--g);box-shadow:0 0 30px -8px rgba(0,255,102,.5)}
+.card:hover::before{opacity:1}
+.card:hover::after{animation:sweep 1s}
+@keyframes sweep{to{transform:translateX(100%)}}
+.card>*{position:relative}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.9rem}
+.ico{font-size:1.5rem;margin-bottom:12px;color:var(--g);text-shadow:0 0 14px var(--g)}
+.exp{cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.exp p{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s,margin .4s}
+.exp.open p{max-height:340px;opacity:1;margin-top:6px}
+.exp .plus{position:absolute;top:18px;right:22px;color:var(--muted);font-size:1.2rem;transition:transform .35s,color .3s}
+.exp.open .plus{transform:rotate(135deg);color:var(--g)}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.vm h3{color:var(--g)}
+.vm blockquote{font-size:1.05rem}
+.vm ul{list-style:none;color:var(--muted);font-size:.92rem}
+.vm li{padding-left:22px;position:relative;margin:6px 0}
+.vm li::before{content:"→";position:absolute;left:0;color:var(--g)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.n{color:var(--muted);font-size:.74rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font-size:.72rem;padding:3px 10px;border-radius:3px;background:rgba(0,255,102,.08);color:var(--g2);border:1px solid rgba(0,255,102,.25)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:30px 6vw;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer b{color:var(--g);font-weight:500}
+.rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.rv.in{opacity:1;transform:none;filter:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.card{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ang),var(--line) 0 55%,rgba(0,255,102,.9) 78%,var(--line) 100%) border-box;animation:spin 6s linear infinite}
+.card:hover{animation-duration:2.2s}
+@keyframes pglow{from{text-shadow:0 0 18px rgba(0,255,102,.25)}to{text-shadow:0 0 46px rgba(0,255,102,.6),0 0 90px rgba(0,255,102,.2)}}
+h1{animation:pglow 3s ease-in-out infinite alternate}
+.hero{position:relative}
+.floor{position:absolute;left:-10vw;right:-10vw;bottom:0;height:42%;z-index:-1;opacity:.45;pointer-events:none;background-image:linear-gradient(rgba(0,255,102,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,102,.4) 1px,transparent 1px);background-size:64px 64px;transform:perspective(420px) rotateX(64deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:floor 2.4s linear infinite}
+@keyframes floor{to{background-position:0 64px}}
+h2{position:relative;width:fit-content}
+h2::after{content:"";position:absolute;left:0;bottom:-8px;height:2px;width:100%;background:linear-gradient(90deg,var(--g),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s .4s cubic-bezier(.2,.8,.2,1)}
+h2.in::after{transform:scaleX(1)}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid var(--g);border-radius:50%;pointer-events:none;z-index:80;transform:translate(-50%,-50%);opacity:.75;transition:width .25s,height .25s,background .25s}
+#ring.big{width:64px;height:64px;background:rgba(0,255,102,.12)}
+.btn{will-change:transform}
+@media(hover:none){#ring{display:none}}
+.up{color:var(--g)}.dn{color:#ff4d6d}
+.ticker em{color:var(--g);font-style:normal;font-weight:700;margin-right:4px}.ticker i{font-style:normal}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:start}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.term{padding:0}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#12301d}.bar i:first-child{background:var(--g)}.bar span{margin-left:8px}
+#tout{padding:20px;font-size:.85rem;color:var(--g2);min-height:190px;white-space:pre-wrap}
+.abt p{color:var(--muted);margin-bottom:16px}
+.abt p.big{color:var(--text);font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;text-shadow:0 0 24px rgba(0,255,102,.25)}
+.stats{display:flex;gap:16px;margin-top:22px}
+.stats div{flex:1;border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--surface)}
+.stats b{display:block;font-size:2rem;color:var(--g);text-shadow:0 0 16px rgba(0,255,102,.5)}
+.stats span{font-size:.8rem;color:var(--muted)}
+.tl{position:relative;padding-left:34px;max-width:720px}
+.tl::before,.tl::after{content:"";position:absolute;left:8px;top:14px;width:2px;transform:translateX(-50%);z-index:1}
+.tl::before{height:var(--len,0px);background:var(--line)}
+.tl::after{height:var(--fill,0px);background:var(--g);box-shadow:0 0 12px var(--g)}
+.ti{position:relative;z-index:2;margin-bottom:34px}
+.ti::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:#000;border:2px solid var(--g);box-shadow:0 0 10px rgba(0,255,102,.35);transition:background .35s,box-shadow .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ti.hit::before{background:var(--g);transform:translateX(-50%) scale(1.2);box-shadow:0 0 18px var(--g),0 0 36px rgba(0,255,102,.45)}
+.ti.now.hit::before{animation:dotp 1.8s ease-in-out infinite .4s}
+@keyframes dotp{50%{box-shadow:0 0 7px var(--g)}}
+.y{color:var(--g);font-size:.75rem;letter-spacing:.15em}
+.ti h3{font-size:1.25rem;margin:4px 0}.ti p{color:var(--muted);font-size:.92rem}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{font-family:'JetBrains Mono',monospace;font-size:.82rem;padding:8px 18px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:4px;cursor:pointer;transition:all .25s}
+.tab:hover{color:var(--g);border-color:var(--g)}
+.tab.on{background:var(--g);color:#000;border-color:var(--g);box-shadow:0 0 20px rgba(0,255,102,.4)}
+.pane{display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.pane.on{display:grid;animation:fi .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+.coin{padding:18px}
+.coin .px{font-size:1.5rem;font-weight:700;margin-top:6px}
+.chg.up{color:var(--g)}.chg.dn{color:#ff4d6d}
+.note{margin-top:18px;color:var(--muted);font-size:.72rem}
+.rfb{font-family:'JetBrains Mono',monospace;font-size:.82rem;padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--g);border-radius:4px;cursor:pointer;margin-left:auto;transition:all .25s}
+.rfb:hover:not(:disabled){border-color:var(--g);box-shadow:0 0 16px rgba(0,255,102,.35)}
+.rfb:disabled{opacity:.5;cursor:default}
+.rfb i{display:inline-block;font-style:normal}
+.rfb.spin i{animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.errbar{margin:0 0 14px;padding:10px 14px;border:1px solid #5a1f2c;background:rgba(255,77,109,.07);color:#ff8fa3;font-size:.78rem;border-radius:4px;line-height:1.5}
+#upd.warn{color:#ffb86b}
+.sk .px,.sk .chg{color:transparent;border-radius:3px;background:linear-gradient(90deg,#0d1a12 25%,#163524 50%,#0d1a12 75%);background-size:200% 100%;animation:shim 1.4s linear infinite}
+.sk .px{width:70%;height:1.5rem}
+.sk .chg{display:inline-block;width:48px;height:.8em}
+@keyframes shim{to{background-position:-200% 0}}
+.px.fu{animation:fu .9s ease-out}.px.fd{animation:fd .9s ease-out}
+@keyframes fu{from{color:var(--g);text-shadow:0 0 22px var(--g)}}
+@keyframes fd{from{color:#ff4d6d;text-shadow:0 0 22px #ff4d6d}}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);margin-right:6px;animation:blink 1.6s infinite}
+.tz{color:var(--g2);font-size:.78rem;margin-bottom:6px}
+.vm mark{background:none;color:var(--g);text-shadow:0 0 14px rgba(0,255,102,.55)}
+.vm .vision{padding-bottom:120px}
+.vision .candles{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:flex-end;gap:4px;padding:0 20px;opacity:.45;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
+.candles span{flex:1;border-radius:1px;transform-origin:bottom;animation:cd var(--d,3s) ease-in-out infinite alternate;animation-delay:var(--l,0s)}
+@keyframes cd{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+.vm li{opacity:0;transform:translateX(-16px);transition:opacity .6s,transform .6s}
+.vm .in li{opacity:1;transform:none}
+.vm li:nth-child(1){transition-delay:.3s}.vm li:nth-child(2){transition-delay:.45s}.vm li:nth-child(3){transition-delay:.6s}.vm li:nth-child(4){transition-delay:.75s}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+[hidden]{display:none!important}
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:40px;height:40px;background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer;transition:border-color .25s}
+.burger:hover{border-color:var(--g)}
+.burger span{width:18px;height:2px;background:var(--g);box-shadow:0 0 8px var(--g);transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.burger.open span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.96);backdrop-filter:blur(10px);padding:96px 8vw 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+#menu.open{opacity:1;visibility:visible}
+.mwrap{display:flex;flex-direction:column}
+.mwrap>a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:1.6rem;font-weight:700;opacity:0;transform:translateX(-24px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s,color .25s}
+#menu.open .mwrap>a{opacity:1;transform:none;transition-delay:calc(var(--i)*.06s)}
+.mwrap>a i{font-style:normal;color:var(--g);font-size:.8rem}
+.mwrap>a:hover{color:var(--g)}
+.msoc{display:flex;gap:12px;margin-top:28px}
+.ctcard{text-align:center;padding:44px 24px}
+.ctcard p{font-size:clamp(1.1rem,2.6vw,1.5rem);color:var(--text);max-width:560px;margin:0 auto}
+.ctcard .cta{justify-content:center}
+#boot{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s;animation:bootfb .01s 3.6s forwards}
+@keyframes bootfb{to{opacity:0;visibility:hidden}}
+#boot.done{opacity:0;pointer-events:none}
+#bt{color:var(--g);font-size:.95rem;line-height:1.9;text-shadow:0 0 12px var(--g);min-width:250px}
+#rt{position:fixed;left:16px;bottom:16px;z-index:40;font-size:.7rem;letter-spacing:.08em;padding:8px 12px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);color:var(--g);border:1px solid var(--line);border-radius:4px;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+#rt:hover{border-color:var(--g);box-shadow:0 0 14px rgba(0,255,102,.35)}
+#top{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);border:0;cursor:pointer;color:var(--g);font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,box-shadow .3s}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+#top:hover{box-shadow:0 0 18px rgba(0,255,102,.5)}
+#top svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#top circle{fill:none;stroke-width:2.5}
+#top .trk{stroke:var(--line)}
+#top .prg{stroke:var(--g);stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38;filter:drop-shadow(0 0 4px var(--g))}
+.hero>.tag,.hero>h1,.hero>.role,.hero>.lead,.hero>.cta{transform:translate3d(0,calc(var(--sy,0)*var(--k,0)*1px),0);opacity:var(--o,1);will-change:transform,opacity}
+.hero>.tag{--k:-.2}.hero>h1{--k:-.16}.hero>.role{--k:-.13}.hero>.lead{--k:-.1}.hero>.cta{--k:-.06}
+.hbtc{display:inline-flex;align-items:center;width:fit-content;margin-top:18px;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:rgba(0,255,102,.04);font-size:.85rem;color:var(--muted);gap:6px}
+.hbtc b{color:var(--text);font-weight:700}.hbtc .live{margin:0 2px 0 0}
+.hero>.hbtc{transform:translate3d(0,calc(var(--sy,0)*var(--k,0)*1px),0);opacity:var(--o,1);--k:-.08}
+.spk{margin-top:12px;height:36px}
+.spk svg{width:100%;height:100%;display:block;overflow:visible}
+.spk polyline{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sep{width:min(1100px,calc(100% - 12vw));margin:0 auto;height:1px;position:relative;overflow:hidden;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.sep::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--g),transparent);box-shadow:0 0 12px var(--g)}
+.sep.in::after{animation:scanl 2.2s ease-out forwards}
+@keyframes scanl{to{left:100%}}
+section{position:relative}
+section:not(.hero)::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,102,.55),transparent);transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+section:not(.hero)::after{content:"";position:absolute;top:0;left:0;width:140px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0}
+section.seen::before{transform:scaleX(1)}
+section.seen::after{animation:sweepd 2.2s .5s ease-out 1}
+@keyframes sweepd{0%{left:0;opacity:1}100%{left:calc(100% - 140px);opacity:0}}
+@media(max-width:700px){.links{display:none}.burger{display:flex}#rt{font-size:.62rem;padding:7px 10px}}
+@media(max-width:560px){.links{gap:14px}.links a{font-size:.78rem}section{padding:64px 6vw}}
+@media(hover:none){#aura{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
 </head>
 <body>
+<div id="boot" class="mono"><pre id="bt"></pre></div>
+<canvas id="rain"></canvas>
+<div class="vig"></div><div class="scan"></div><div id="aura"></div><div id="bar"></div><div id="ring"></div>
 
-    <div class="bg-glow" id="glow"></div>
-    <div class="cursor" id="cursor"></div>
+<nav>
+  <a class="logo" href="#">PACKUS<span>ETAD</span></a>
+  <div class="links"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#market">Market</a><a href="#contact">Contact</a><a href="https://x.com/Oxpackusetad" target="_blank" rel="noopener">X</a><a href="https://discord.com/users/eevnxx25" target="_blank" rel="noopener">Discord</a></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</nav>
+<div id="menu" aria-hidden="true"><div class="mwrap mono">
+  <a href="#about" style="--i:1"><i>01</i>About</a>
+  <a href="#expertise" style="--i:2"><i>02</i>Expertise</a>
+  <a href="#work" style="--i:3"><i>03</i>Work</a>
+  <a href="#journey" style="--i:4"><i>04</i>Journey</a>
+  <a href="#market" style="--i:5"><i>05</i>Market</a>
+  <a href="#contact" style="--i:6"><i>06</i>Contact</a>
+  <div class="msoc"><a class="btn" href="https://x.com/Oxpackusetad" target="_blank" rel="noopener">X</a><a class="btn" href="https://discord.com/users/eevnxx25" target="_blank" rel="noopener">Discord</a></div>
+</div></div>
 
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">PACKUSETAD</a>
-            <div class="nav-socials">
-                <a href="https://x.com/Oxpackusetad" target="_blank">X</a>
-                <a href="https://discord.com/users/eevnxx25" target="_blank">Discord</a>
-            </div>
-        </div>
-    </nav>
+<section class="hero">
+  <div class="floor"></div>
+  <span class="tag mono"><i class="dot"></i> Futures Trader</span>
+  <h1 id="title" data-t="Oxpackusetad">Oxpackusetad</h1>
+  <div class="role mono">&gt; <b id="typed"></b><span class="cursor"></span></div>
+  <p class="lead">Futures trader dengan 3 tahun pengalaman di pasar. Mengutamakan disiplin, manajemen risiko, dan konsistensi, karena bertahan lama di market jauh lebih penting daripada menang cepat.</p>
+  <div class="hbtc mono" id="hbtc" hidden><i class="live"></i>BTC <b id="hpx">—</b> <span id="hch"></span></div>
+  <div class="cta">
+    <a class="btn p" href="#work">Lihat Karya</a>
+    <a class="btn" href="https://x.com/Oxpackusetad" target="_blank" rel="noopener">Ikuti di X</a>
+  </div>
+</section>
 
-    <header>
-        <span class="hero-tag" data-aos="fade-down">Web3 Architecture</span>
-        <h1 data-aos="zoom-in">Oxpackusetad</h1>
-        <div class="hero-bio" data-aos="fade-up" data-aos-delay="200">
-            Web Developer & Web3 Strategist. Membangun infrastruktur digital melalui kode dan strategi ekosistem masa depan. Berfokus pada skalabilitas dan ekonomi terdesentralisasi.
-        </div>
-    </header>
+<div class="ticker mono"><div id="tk"></div></div>
 
-    <section id="expertise">
-        <div class="section-header" data-aos="fade-right">
-            <h2 class="section-title">Expertise</h2>
-            <span class="tap-hint">// tap to expand</span>
-        </div>
-        
-        <div class="tech-grid">
-            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up">
-                <div class="tech-header">Frontend Dev</div>
-                <div class="tech-content">Membangun antarmuka modern yang responsif dan cepat, mengutamakan pengalaman pengguna yang mulus pada aplikasi Web3.</div>
-            </div>
-            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up" data-aos-delay="100">
-                <div class="tech-header">On-Chain Data</div>
-                <div class="tech-content">Menganalisis pergerakan aset, protokol DeFi, dan data on-chain untuk pengambilan keputusan strategis yang berbasis bukti.</div>
-            </div>
-            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up" data-aos-delay="200">
-                <div class="tech-header">Social-Fi</div>
-                <div class="tech-content">Mengoptimalkan interaksi komunitas melalui tokenisasi dan manajemen ekonomi kreator di platform terdesentralisasi.</div>
-            </div>
-            <div class="tech-item" onclick="toggleExpertise(this)" data-aos="fade-up" data-aos-delay="300">
-                <div class="tech-header">Strategy</div>
-                <div class="tech-content">Menyusun peta jalan partisipasi testnet, manajemen node, serta strategi airdrop pada ekosistem blockchain Tier-1.</div>
-            </div>
-        </div>
-
-        <div class="vm-grid" data-aos="fade-up">
-            <div>
-                <h3 class="vm-title">// Vision</h3>
-                <p class="vm-p">"Menjadi katalisator dalam transisi menuju internet masa depan yang terdesentralisasi, memberikan kedaulatan digital bagi setiap individu."</p>
-            </div>
-            <div>
-                <h3 class="vm-title">// Mission</h3>
-                <ul class="vm-list">
-                    <li>Membangun antarmuka modern Web3.</li>
-                    <li>Kontribusi pada infrastruktur blockchain global.</li>
-                    <li>Inovasi ekonomi Social-Fi yang inklusif.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="section-header" data-aos="fade-right">
-            <h2 class="section-title">Work</h2>
-        </div>
-        <div class="project-grid">
-            <div class="project-card" data-aos="fade-up">
-                <span class="status-badge">// HELM</span>
-                <div class="project-title">Helm</div>
-                <p class="project-desc">AI-powered Elite trading terminal. Analisis prediksi dan partisipasi awal ekosistem.</p>
-                <div class="tag-group">
-                    <span class="tag">AI Trading</span>
-                    <span class="tag">Early Ecosystem</span>
-                </div>
-            </div>
-            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                <span class="status-badge">// PERLE LABS</span>
-                <div class="project-title">Perle Labs</div>
-                <p class="project-desc">Infrastruktur dan riset untuk protokol Web3 generasi berikutnya.</p>
-                <div class="tag-group">
-                    <span class="tag">Research</span>
-                    <span class="tag">Infra</span>
-                </div>
-            </div>
-            <div class="project-card" data-aos="fade-up">
-    <span class="status-badge">// SHYLIT TOKEN</span>
-    <div class="project-title">Shylit (SHL)</div>
-    <p class="project-desc">Standard ERC-20 Token deployed on Sepolia Testnet for DApp ecosystem experimentation.</p>
-    <div class="tag-group">
-        <span class="tag">Smart Contract</span>
-        <span class="tag">Solidity</span>
-        <span class="tag">Web3</span>
+<section id="about">
+  <h2 class="rv">About</h2>
+  <p class="sub mono rv">// profil singkat</p>
+  <div class="about">
+    <div class="card term rv" id="term"><div class="bar mono"><i></i><i></i><i></i><span>trader@oxpackusetad:~</span></div><pre class="mono" id="tout"></pre></div>
+    <div class="abt rv">
+      <p class="big">Tiga tahun di pasar futures.</p>
+      <p>Naik dan turun, untung dan rugi. Semua fase sudah dilalui, dan dari tiap fase satu hal terbukti: disiplin selalu mengalahkan emosi.</p>
+      <p>Modal dijaga. Setup dipilih dengan sabar. Keputusan diambil dengan kepala dingin. Tujuannya bukan cepat, melainkan bertahan dan konsisten.</p>
+      <div class="chips"><span class="chip">Sabar</span><span class="chip">Disiplin</span><span class="chip">Jaga modal</span></div>
+      <div class="stats"><div><b class="mono" id="yrs">0</b><span>Tahun di trading</span></div><div><b class="mono">Futures</b><span>Fokus pasar</span></div></div>
     </div>
-    <div style="margin-top: 15px;">
-        <button onclick="addShylit()" style="background: transparent; color: #00ffcc; border: 1px solid #00ffcc; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">
-            + Add to MetaMask
-        </button>
-    </div>
-</div>
+  </div>
+</section>
+
+<div class="sep rv" aria-hidden="true"></div>
+<section id="expertise">
+  <h2 class="rv">Expertise</h2>
+  <p class="sub mono rv">// ketuk kartu untuk membuka</p>
+  <div class="grid">
+    <button class="card tilt exp rv"><span class="plus">+</span><div class="ico">◈</div><h3>Technical Analysis</h3><div class="tz mono">Baca chart, bukan menebak.</div><p>Candlestick, support-resistance, dan struktur market adalah bahasa sehari-hari saya. Bagi saya chart bukan sekadar garis naik-turun, melainkan jejak psikologi ribuan trader. Saya membacanya untuk menemukan titik di mana peluang dan risiko berpihak pada saya, bukan sekadar ikut keramaian.</p></button>
+    <button class="card tilt exp rv"><span class="plus">+</span><div class="ico">△</div><h3>Risk Management</h3><div class="tz mono">Bertahan dulu, untung kemudian.</div><p>Aturan nomor satu: jaga modal. Setiap posisi dihitung ukuran, stop loss, dan risk-reward-nya sebelum entry. Satu trade yang salah tidak boleh menghapus hasil puluhan trade yang benar, karena yang bertahan paling lama adalah yang menang di jangka panjang.</p></button>
+    <button class="card tilt exp rv"><span class="plus">+</span><div class="ico">⚡</div><h3>Futures &amp; Leverage</h3><div class="tz mono">Leverage terkendali, bukan judi.</div><p>Leverage adalah pedang bermata dua: mempercepat profit, sekaligus loss. Tiga tahun di dunia futures mengajarkan saya memahami margin, funding rate, dan risiko likuidasi, sehingga leverage menjadi alat yang dikendalikan, bukan taruhan.</p></button>
+    <button class="card tilt exp rv"><span class="plus">+</span><div class="ico">❖</div><h3>On-Chain &amp; Market Data</h3><div class="tz mono">Ikuti uang, bukan keramaian.</div><p>Selain chart, saya membaca pergerakan dana, aktivitas wallet besar, dan sentimen pasar. Data seperti ini sering memberi petunjuk sebelum harga bergerak, dan membantu membedakan tren yang nyata dari sekadar hype.</p></button>
+    <button class="card tilt exp rv"><span class="plus">+</span><div class="ico">⌘</div><h3>Trading Psychology</h3><div class="tz mono">Musuh terbesar ada di kepala.</div><p>Pasar lebih sering menguji mental daripada strategi. FOMO, revenge trade, dan keserakahan sudah pernah saya alami semua. Kini saya melatih kesabaran: menunggu setup terbaik, dan berani tidak melakukan apa-apa saat memang tidak ada peluang.</p></button>
+    <button class="card tilt exp rv"><span class="plus">+</span><div class="ico">≋</div><h3>Journal &amp; Evaluasi</h3><div class="tz mono">Yang tidak dicatat tidak berkembang.</div><p>Setiap trade dicatat: alasan masuk, hasil, dan pelajarannya. Dari jurnal itu pola kesalahan terlihat jelas, lalu strategi diperbaiki berdasarkan data, bukan perasaan. Di sinilah proses belajar saya yang tidak pernah berhenti terjadi.</p></button>
+  </div>
+  <div class="vm">
+    <div class="card rv vision"><h3 class="mono">// Vision</h3><blockquote>“Menjadi trader yang <mark>konsisten</mark> dan <mark>tangguh</mark>: mengubah ketidakpastian pasar menjadi keputusan yang terukur, dan membuktikan bahwa <mark>disiplin</mark> selalu mengalahkan emosi.”</blockquote><div class="candles" id="cd"></div></div>
+    <div class="card rv"><h3 class="mono">// Mission</h3><ul><li>Menjaga modal dengan manajemen risiko yang ketat.</li><li>Mengeksekusi hanya setup berprobabilitas tinggi, dengan sabar.</li><li>Mencatat, mengevaluasi, dan belajar dari setiap trade.</li><li>Tumbuh secara konsisten, bukan sekadar cepat.</li></ul></div>
+  </div>
+</section>
+
+<div class="sep rv" aria-hidden="true"></div>
+<section id="work">
+  <h2 class="rv">Work</h2>
+  <p class="sub mono rv">// pengalaman &amp; peran</p>
+  <div class="grid two">
+    <div class="card tilt rv"><div class="top"><span class="mono n">01</span><span class="mono n">FREELANCE</span></div><h3>Freelance</h3><p>Mengerjakan proyek digital untuk klien secara independen, mulai dari pengembangan website dan antarmuka Web3 hingga strategi ekosistem. Mengutamakan komunikasi yang jelas, hasil yang rapi, dan pengerjaan tepat waktu sesuai kebutuhan klien.</p><div class="chips"><span class="chip">Web Development</span><span class="chip">Web3</span><span class="chip">Strategy</span></div></div>
+    <div class="card tilt rv"><div class="top"><span class="mono n">02</span><span class="mono n">FUTURES TRADER</span></div><h3>Futures Trader</h3><p>Trading pasar futures dengan pendekatan disiplin berbasis analisis teknikal, data on-chain, dan manajemen risiko yang ketat. Fokus pada konsistensi dan perlindungan modal, bukan pada keuntungan sesaat.</p><div class="chips"><span class="chip">Futures</span><span class="chip">Risk Management</span><span class="chip">Technical Analysis</span></div></div>
+  </div>
+</section>
+
+<div class="sep rv" aria-hidden="true"></div>
+<section id="journey">
+  <h2 class="rv">Journey</h2>
+  <p class="sub mono rv">// 3 tahun perjalanan di market</p>
+  <div class="tl" id="tl">
+    <div class="ti rv"><span class="mono y">TAHUN 01</span><h3>Mulai dari Nol</h3><p>Mengenal pasar, belajar dasar analisis, dan menjalani kesalahan-kesalahan pertama yang menjadi pelajaran paling mahal.</p></div>
+    <div class="ti rv"><span class="mono y">TAHUN 02</span><h3>Ujian Mental</h3><p>Melewati naik-turun yang menguji kesabaran. Belajar mengendalikan emosi, menerima loss, dan menghargai manajemen risiko.</p></div>
+    <div class="ti rv"><span class="mono y">TAHUN 03</span><h3>Membangun Sistem</h3><p>Menyusun strategi yang terukur, mencatat setiap keputusan, dan mengutamakan konsistensi di atas hasil sesaat.</p></div>
+    <div class="ti rv now"><span class="mono y">SEKARANG</span><h3>Terus Belajar</h3><p>Masih belajar setiap hari, karena pasar selalu punya hal baru untuk diajarkan.</p></div>
+  </div>
+</section>
+
+<div class="sep rv" aria-hidden="true"></div>
+<section id="market">
+  <h2 class="rv">Market Watch</h2>
+  <p class="sub mono rv"><i class="live"></i>harga real-time · <span id="upd">memuat…</span></p>
+  <div class="tabs rv"><button class="tab on" data-t="big">Big Cap</button><button class="tab" data-t="mid">Mid Cap</button><button class="tab" data-t="low">Low Cap</button><button class="rfb" id="rf" title="Muat ulang harga"><i>↻</i> Refresh</button></div>
+  <p class="errbar mono" id="err" hidden></p>
+  <div id="mk"></div>
+  <p class="note mono rv">Sumber data: CoinGecko, dengan Binance sebagai cadangan. Hanya untuk informasi, bukan saran finansial.</p>
+</section>
+
+<div class="sep rv" aria-hidden="true"></div>
+<section id="contact">
+  <h2 class="rv">Contact</h2>
+  <p class="sub mono rv">// terbuka untuk kolaborasi</p>
+  <div class="card rv ctcard"><p>Punya proyek atau ingin berdiskusi seputar trading? Hubungi lewat salah satu kanal berikut.</p>
+    <div class="cta"><a class="btn p" href="https://x.com/Oxpackusetad" target="_blank" rel="noopener">X / Twitter</a><a class="btn" href="https://discord.com/users/eevnxx25" target="_blank" rel="noopener">Discord</a><a class="btn" id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a></div>
+  </div>
+</section>
+
+<footer class="mono"><span>© <b>OXPACKUSETAD</b></span><span>KARAWANG, ID</span></footer>
+<button id="rt" class="mono" aria-pressed="true" title="Hidupkan/matikan efek matrix rain">▒ RAIN ON</button>
+<button id="top" aria-label="Kembali ke atas"><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" id="prg" cx="22" cy="22" r="19"/></svg><span>↑</span></button>
 
 <script>
-    async function addShylit() {
-        if (window.ethereum) {
-            try {
-                await window.ethereum.request({
-                    method: 'wallet_watchAsset',
-                    params: {
-                        type: 'ERC20',
-                        options: {
-                            address: '0x71f6b0f218059FdaFFFaF646Bc582EC5Dd423BB4',
-                            symbol: 'SHL',
-                            decimals: 18,
-                        },
-                    },
-                });
-            } catch (error) { console.error(error); }
-        } else {
-            alert("Gunakan Browser Web3 untuk menambahkan token!");
-        }
-    }
-                            </script>
-            
-            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                <span class="status-badge">// PREDIT MARKET</span>
-                <div class="project-title">Predit Market</div>
-                <p class="project-desc">Platform pasar prediksi terdesentralisasi untuk spekulasi aset dan event on-chain.</p>
-                <div class="tag-group">
-                    <span class="tag">Prediction</span>
-                    <span class="tag">DeFi</span>
-                </div>
-            </div>
-            <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                <span class="status-badge">// RALLY</span>
-                <div class="project-title">Rally</div>
-                <p class="project-desc">Manajemen ekonomi kreator berbasis token di platform terdesentralisasi.</p>
-                <div class="tag-group"><span class="tag">Social-Fi</span></div>
-            </div>
-        </div>
-    </section>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-    <footer>
-        <div class="footer-logo">OXPACKUSETAD</div>
-        <div class="footer-tag">KARAWANG, ID</div>
-    </footer>
+// Typing effect
+const words=["Futures Trader","Technical Analyst","Risk Manager","Always Learning"];
+const el=$("#typed");let w=0,c=0,del=false;
+(function type(){
+  const t=words[w];el.textContent=t.slice(0,c);
+  if(!del&&c===t.length){del=true;return setTimeout(type,1500)}
+  if(del&&c===0){del=false;w=(w+1)%words.length}
+  c+=del?-1:1;setTimeout(type,del?40:85);
+})();
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 800, once: true });
+// Market data (ubah daftar ini untuk mengganti koin)
+const COINS=[
+ {t:"big",s:"BTC",n:"Bitcoin",id:"bitcoin"},{t:"big",s:"ETH",n:"Ethereum",id:"ethereum"},{t:"big",s:"BNB",n:"BNB",id:"binancecoin"},{t:"big",s:"SOL",n:"Solana",id:"solana"},{t:"big",s:"XRP",n:"XRP",id:"ripple"},
+ {t:"mid",s:"AVAX",n:"Avalanche",id:"avalanche-2"},{t:"mid",s:"LINK",n:"Chainlink",id:"chainlink"},{t:"mid",s:"DOT",n:"Polkadot",id:"polkadot"},{t:"mid",s:"NEAR",n:"NEAR Protocol",id:"near"},{t:"mid",s:"UNI",n:"Uniswap",id:"uniswap"},
+ {t:"low",s:"GMX",n:"GMX",id:"gmx"},{t:"low",s:"ENS",n:"Ethereum Name Service",id:"ethereum-name-service"},{t:"low",s:"PENDLE",n:"Pendle",id:"pendle"},{t:"low",s:"PYTH",n:"Pyth Network",id:"pyth-network"},{t:"low",s:"API3",n:"API3",id:"api3"}
+];
+$("#mk").innerHTML=["big","mid","low"].map((k,i)=>'<div class="pane'+(i?"":" on")+'" data-t="'+k+'">'+COINS.filter(c=>c.t===k).map(c=>'<div class="card coin sk" data-id="'+c.id+'"><div class="top"><span class="mono n">'+c.s+'</span><span class="mono n chg">—</span></div><h3>'+c.n+'</h3><div class="px mono">—</div></div>').join("")+'</div>').join("");
+$$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.toggle("on",x===b));$$(".pane").forEach(p=>p.classList.toggle("on",p.dataset.t===b.dataset.t))}));
+function fmt(v){return v>=1000?"$"+v.toLocaleString("en-US",{maximumFractionDigits:0}):v>=1?"$"+v.toFixed(2):v>=.01?"$"+v.toFixed(4):"$"+v.toFixed(6)}
 
-        function toggleExpertise(element) {
-            element.classList.toggle('active');
-        }
+// --- Data layer: CoinGecko -> Binance fallback, cache, retry, pause on hidden tab ---
+const KEY="mkt_v1";
+let last=null,fails=0,timer=null,busy=false,paused=false,isStale=false;
+function saveCache(L){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+function readCache(){try{const c=JSON.parse(localStorage.getItem(KEY));return c&&c.d&&typeof c.t==="number"&&Date.now()-c.t<864e5?c:null}catch(e){return null}}
+async function getJSON(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok){const e=new Error("http "+r.status);e.status=r.status;throw e}return r.json()}
+async function fromGecko(){
+  const j=await getJSON("https://api.coingecko.com/api/v3/simple/price?ids="+COINS.map(c=>c.id).join(",")+"&vs_currencies=usd&include_24hr_change=true");
+  const d={};COINS.forEach(c=>{const x=j[c.id];if(x&&x.usd!=null)d[c.id]={p:+x.usd,c:+x.usd_24h_change||0}});
+  if(!Object.keys(d).length)throw new Error("empty");return d;
+}
+async function fromBinance(){
+  const q=list=>getJSON("https://api.binance.com/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(list.map(c=>c.s+"USDT"))));
+  let j;try{j=await q(COINS)}catch(e){j=await q(COINS.slice(0,10))}
+  const m={};j.forEach(x=>m[x.symbol]=x);const d={};
+  COINS.forEach(c=>{const x=m[c.s+"USDT"];if(x)d[c.id]={p:+x.lastPrice,c:+x.priceChangePercent||0}});
+  if(!Object.keys(d).length)throw new Error("empty");return d;
+}
+function ago(ms){const m=Math.floor(ms/6e4);return m<1?"baru saja":m<60?m+" menit lalu":Math.floor(m/60)+" jam lalu"}
+function label(){
+  if(!last)return;const el=$("#upd");
+  el.textContent=isStale?"data tersimpan ("+last.src+") · "+ago(Date.now()-last.t):"sumber "+last.src+" · diperbarui "+new Date(last.t).toLocaleTimeString("id-ID");
+  el.classList.toggle("warn",isStale);
+}
+function why(errs){
+  if(errs.some(e=>e&&e.status===429))return "Kena batas permintaan API (rate limit). Harga dimuat ulang otomatis, biasanya pulih dalam beberapa menit.";
+  if(!navigator.onLine)return "Tidak ada koneksi internet.";
+  if(errs.some(e=>e instanceof TypeError))return "Sumber data tidak terjangkau. Kemungkinan diblokir pemblokir iklan, VPN, atau DNS filter, atau halaman dibuka dari pratinjau yang membatasi akses luar.";
+  return "Server data sedang bermasalah.";
+}
+// --- Sparkline 7 hari (CoinGecko, di-cache 30 menit) ---
+const SKEY="spark_v1";let spark={},sparkT=0;
+try{const c=JSON.parse(localStorage.getItem(SKEY));if(c&&c.d&&Date.now()-c.t<864e5){spark=c.d;sparkT=c.t}}catch(e){}
+function sparkSVG(a,up){
+  const w=120,h=36,mn=Math.min(...a),mx2=Math.max(...a),r=mx2-mn||1,col=up?"#00ff66":"#ff4d6d";
+  const pts=a.map((v,i)=>(i/(a.length-1)*w).toFixed(1)+","+(h-2-(v-mn)/r*(h-4)).toFixed(1)).join(" ");
+  return'<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polygon points="0,'+h+' '+pts+' '+w+','+h+'" fill="'+col+'" opacity=".12"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+}
+function drawSparks(){
+  $$(".coin").forEach(el=>{
+    const a=spark[el.dataset.id];if(!a||el.dataset.sv===String(sparkT))return;
+    let box=el.querySelector(".spk");if(!box){box=document.createElement("div");box.className="spk";box.title="Pergerakan 7 hari";el.appendChild(box)}
+    box.innerHTML=sparkSVG(a,a[a.length-1]>=a[0]);el.dataset.sv=sparkT;
+  });
+}
+async function loadSpark(){
+  if(Date.now()-sparkT<18e5&&Object.keys(spark).length)return;
+  try{
+    const j=await getJSON("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&sparkline=true&ids="+COINS.map(c=>c.id).join(","));
+    const d={};j.forEach(x=>{const a=x.sparkline_in_7d&&x.sparkline_in_7d.price;if(a&&a.length>10)d[x.id]=a.filter((_,i)=>i%4===0).map(v=>+v.toPrecision(6))});
+    if(Object.keys(d).length){spark=d;sparkT=Date.now();try{localStorage.setItem(SKEY,JSON.stringify({t:sparkT,d}))}catch(e){}drawSparks()}
+  }catch(e){}
+}
+function render(){
+  const d=last.d;
+  $$(".coin").forEach(el=>{
+    const x=d[el.dataset.id];if(!x)return;
+    const up=x.c>=0,px=el.querySelector(".px"),ch=el.querySelector(".chg"),old=+el.dataset.p;
+    el.classList.remove("sk");
+    if(old&&old!==x.p){px.classList.remove("fu","fd");void px.offsetWidth;px.classList.add(x.p>old?"fu":"fd")}
+    el.dataset.p=x.p;px.textContent=fmt(x.p);
+    ch.textContent=(up?"▲ +":"▼ ")+x.c.toFixed(2)+"%";ch.className="mono n chg "+(up?"up":"dn");
+  });
+  const row=COINS.filter(c=>d[c.id]).map(c=>{const x=d[c.id],up=x.c>=0;return'<span><em>'+c.s+'</em> '+fmt(x.p)+' <i class="'+(up?"up":"dn")+'">'+(up?"+":"")+x.c.toFixed(2)+'%</i></span>'}).join("");
+  $("#tk").innerHTML=row+row;label();drawSparks();
+  const b=d.bitcoin;if(b){const up=b.c>=0,hc=$("#hch");$("#hpx").textContent=fmt(b.p);hc.textContent=(up?"▲ +":"▼ ")+b.c.toFixed(2)+"%";hc.className=up?"up":"dn";$("#hbtc").hidden=false}
+}
+function schedule(ms){clearTimeout(timer);timer=setTimeout(()=>{if(document.hidden)paused=true;else refresh()},ms)}
+async function refresh(){
+  if(busy)return;busy=true;
+  const rf=$("#rf");rf.disabled=true;rf.classList.add("spin");
+  const errs=[];let d=null,src="";
+  try{d=await fromGecko();src="CoinGecko"}catch(e){errs.push(e);try{d=await fromBinance();src="Binance"}catch(e2){errs.push(e2)}}
+  busy=false;rf.classList.remove("spin");setTimeout(()=>{rf.disabled=false},3000);
+  const err=$("#err");
+  if(d){
+    fails=0;err.hidden=true;
+    last={t:Date.now(),src,d:Object.assign({},last?last.d:{},d)};saveCache(last);isStale=false;render();loadSpark();schedule(6e4);
+  }else{
+    fails++;err.hidden=false;err.textContent=why(errs)+(last?" Menampilkan data tersimpan.":"");
+    if(last){isStale=true;render()}else $("#upd").textContent="belum ada data";
+    schedule(Math.min(3e5,15e3*Math.pow(2,fails-1)));
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&paused){paused=false;refresh()}});
+$("#rf").addEventListener("click",()=>{clearTimeout(timer);refresh()});
+$("#tk").innerHTML="<span>Memuat harga pasar…</span>";
+{const c=readCache();if(c){last=c;isStale=true;render()}}
+refresh();
+setInterval(label,30000);
 
-        const cursor = document.getElementById('cursor');
-        const glow = document.getElementById('glow');
-        
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-            const x = (e.clientX / window.innerWidth) * 100;
-            const y = (e.clientY / window.innerHeight) * 100;
-            glow.style.setProperty('--x', x + '%');
-            glow.style.setProperty('--y', y + '%');
-        });
-    </script>
+// About: terminal typing + counter
+const TL=["$ whoami","> oxpackusetad","> futures trader","","$ pengalaman","> 3 tahun di pasar futures","","$ prinsip","> disiplin. sabar. konsisten._"];
+async function typeTerm(){
+  const out=$("#tout");
+  if(calm){out.textContent=TL.join("\n");return}
+  for(const line of TL){
+    for(const ch of line){out.textContent+=ch;await new Promise(r=>setTimeout(r,28))}
+    out.textContent+="\n";await new Promise(r=>setTimeout(r,line.startsWith("$")?350:150));
+  }
+}
+function countUp(){
+  const y=$("#yrs");if(calm){y.textContent="3+";return}
+  let n=0;const t=setInterval(()=>{n++;y.textContent=n>=3?"3+":n;if(n>=3)clearInterval(t)},380);
+}
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){typeTerm();countUp();o.disconnect()}}),{threshold:.3}).observe($("#term"));
+
+// Timeline progress line
+const tlEl=$("#tl");
+const tiEls=[...tlEl.querySelectorAll(".ti")];
+function tlp(){
+  const last=tiEls[tiEls.length-1],len=last.offsetTop,r=tlEl.getBoundingClientRect();
+  const fill=Math.min(len,Math.max(0,innerHeight*.65-r.top-14));
+  tlEl.style.setProperty("--len",len+"px");tlEl.style.setProperty("--fill",fill+"px");
+  tiEls.forEach(i=>i.classList.toggle("hit",fill>0&&14+fill>=i.offsetTop+6));
+}
+addEventListener("scroll",tlp,{passive:true});addEventListener("resize",tlp);tlp();
+
+// Periodic glitch on title
+const h1=$("#title");
+if(!calm)setInterval(()=>{h1.classList.add("glitch");setTimeout(()=>h1.classList.remove("glitch"),360)},3800);
+
+// Expandable cards
+$$(".exp").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("open")));
+
+// Spotlight + 3D tilt
+$$(".card").forEach(card=>{
+  card.addEventListener("pointermove",e=>{
+    const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    card.style.setProperty("--x",x+"px");card.style.setProperty("--y",y+"px");
+    if(calm||!card.classList.contains("tilt")||e.pointerType==="touch")return;
+    const rx=((y/r.height)-.5)*-8,ry=((x/r.width)-.5)*8;
+    card.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-3px)";
+  });
+  card.addEventListener("pointerleave",()=>{card.style.transform=""});
+});
+
+// Scroll reveal (staggered) + progress bar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  const sib=[...e.target.parentElement.children].indexOf(e.target);
+  e.target.style.transitionDelay=Math.min(sib,5)*90+"ms";
+  e.target.classList.add("in");if(e.target.tagName==="H2")scramble(e.target);io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(n=>io.observe(n));
+addEventListener("scroll",()=>{const d=document.documentElement;$("#bar").style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+
+// Cursor aura (smooth follow)
+let tx=innerWidth/2,ty=innerHeight*.4,ax=tx,ay=ty;
+addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY});
+(function follow(){ax+=(tx-ax)*.08;ay+=(ty-ay)*.08;$("#aura").style.left=ax+"px";$("#aura").style.top=ay+"px";requestAnimationFrame(follow)})();
+
+// Animated candlesticks in Vision card
+(()=>{let h="";for(let i=0;i<36;i++){const hh=25+Math.random()*65,red=Math.random()<.35;h+='<span style="height:'+hh.toFixed(0)+'%;background:'+(red?"#ff4d6d":"var(--g)")+';--d:'+(1.8+Math.random()*2.6).toFixed(2)+'s;--l:-'+(Math.random()*3).toFixed(2)+'s"></span>'}$("#cd").innerHTML=h})();
+
+// Text scramble on headings
+function scramble(node){
+  if(calm)return;
+  const final=node.textContent,pool="01<>/\\{}#$%";let f=0;
+  const t=setInterval(()=>{
+    node.textContent=final.split("").map((ch,i)=>i<f/2?ch:pool[Math.floor(Math.random()*pool.length)]).join("");
+    if(++f>final.length*2){node.textContent=final;clearInterval(t)}
+  },35);
+}
+
+// Cursor ring (follows smoothly, grows over links/buttons)
+const ring=$("#ring");let rx=0,ry=0,mx=0,my=0;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;ring.classList.toggle("big",!!e.target.closest("a,button,.card"))});
+(function rl(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(rl)})();
+
+// Magnetic buttons
+if(!calm)$$(".btn").forEach(b=>{
+  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.25)+"px,"+((e.clientY-r.top-r.height/2)*.35)+"px)"});
+  b.addEventListener("pointerleave",()=>{b.style.transform=""});
+});
+
+// Section divider lines
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");sio.unobserve(e.target)}}),{threshold:.08});
+$$("section:not(.hero)").forEach(n=>sio.observe(n));
+
+// Mobile menu
+const burger=$("#burger"),menu=$("#menu");
+function setMenu(o){burger.classList.toggle("open",o);menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);menu.setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":""}
+burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+addEventListener("resize",()=>{if(innerWidth>700)setMenu(false)});
+
+// WhatsApp (isi nomor dengan kode negara tanpa +, contoh "6281234567890")
+const WA_NUMBER="";
+if(WA_NUMBER){const w=$("#wa");w.href="https://wa.me/"+WA_NUMBER;w.hidden=false}
+
+// Back-to-top ring + hero parallax
+const topBtn=$("#top"),prg=$("#prg"),CIRC=119.38;let tick=false;
+function onScroll(){
+  tick=false;const y=scrollY,d=document.documentElement,p=Math.min(1,y/((d.scrollHeight-innerHeight)||1));
+  prg.style.strokeDashoffset=CIRC*(1-p);topBtn.classList.toggle("show",y>400);
+  if(!calm&&y<innerHeight*1.2){const h=$(".hero");h.style.setProperty("--sy",y);h.style.setProperty("--o",Math.max(0,1-y/(innerHeight*.75)))}
+}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
+// Matrix rain (dengan tombol on/off yang diingat browser)
+const cv=$("#rain"),ctx=cv.getContext("2d"),chars="01アイウエオカキクケコ{}<>/=+*#$%ΞΣΔ".split(""),rt=$("#rt");
+let cols,drops,fs=16,rainOn=true,running=false;
+try{rainOn=localStorage.getItem("rain")!=="off"}catch(e){}
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/fs);drops=Array.from({length:cols},()=>Math.random()*-50)}
+size();addEventListener("resize",size);
+function rain(){
+  if(!rainOn){running=false;return}
+  ctx.fillStyle="rgba(0,0,0,.09)";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.font=fs+"px JetBrains Mono, monospace";
+  for(let i=0;i<cols;i++){
+    const near=(mx||my)&&Math.hypot(i*fs-mx,drops[i]*fs-my)<150;
+    ctx.fillStyle=near?"#eafff2":(Math.random()>.975?"#d6ffe5":"#00ff66");
+    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,drops[i]*fs);
+    if(drops[i]*fs>cv.height&&Math.random()>.975)drops[i]=0;
+    drops[i]+=near?1.1:.55;
+  }
+  requestAnimationFrame(rain);
+}
+function setRain(on){
+  rainOn=on;try{localStorage.setItem("rain",on?"on":"off")}catch(e){}
+  rt.textContent=on?"▒ RAIN ON":"░ RAIN OFF";rt.setAttribute("aria-pressed",on);
+  if(on){if(!running){running=true;rain()}}else ctx.clearRect(0,0,cv.width,cv.height);
+}
+if(calm){rt.hidden=true}else{rt.addEventListener("click",()=>setRain(!rainOn));setRain(rainOn)}
+
+// Boot screen (sekali per sesi)
+(function(){
+  const b=$("#boot");if(!b)return;
+  let seen=false;try{seen=sessionStorage.getItem("boot")==="1"}catch(e){}
+  if(calm||seen){b.remove();return}
+  try{sessionStorage.setItem("boot","1")}catch(e){}
+  const L=["> initializing portfolio...","> loading market data...","> access granted_"],o=$("#bt");let i=0,j=0;
+  (function t(){
+    if(i>=L.length){setTimeout(()=>{b.classList.add("done");setTimeout(()=>b.remove(),700)},450);return}
+    o.textContent+=L[i][j++];
+    if(j>=L[i].length){o.textContent+="\n";i++;j=0;setTimeout(t,200)}else setTimeout(t,18);
+  })();
+})();
+</script>
 </body>
 </html>
